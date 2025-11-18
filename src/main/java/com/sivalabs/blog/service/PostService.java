@@ -1,7 +1,9 @@
 package com.sivalabs.blog.service;
 
 import com.sivalabs.blog.model.Post;
+import com.sivalabs.blog.model.Comment;
 import com.sivalabs.blog.repository.PostRepository;
+import com.sivalabs.blog.repository.CommentRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -9,18 +11,23 @@ import java.util.List;
 public class PostService {
     
     private final PostRepository postRepository;
-
-    public PostService(PostRepository postRepository) {
+    private final CommentRepository commentRepository;
+    
+    public PostService(PostRepository postRepository, CommentRepository commentRepository) {
         this.postRepository = postRepository;
+        this.commentRepository = commentRepository;
     }
-
+    
     public List<Post> getAllPosts() {
         return postRepository.findAll();
     }
-
+    
     public Post getPostBySlug(String slug) {
-
         return postRepository.findBySlug(slug)
-        .orElseThrow(() -> new RuntimeException("Post not found: " + slug));
+            .orElseThrow(() -> new RuntimeException("Post not found: " + slug));
+    }
+    
+    public List<Comment> getCommentsByPostId(Long postId) {
+        return commentRepository.findByPostId(postId);
     }
 }

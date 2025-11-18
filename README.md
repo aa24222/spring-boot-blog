@@ -52,7 +52,7 @@ docker compose up -d
 # Or in Windows
 mvnw.cmd spring-boot:run
 
-# To dtop PostgreSQL when done
+# To stop PostgreSQL when done
 docker compose down
 ```
 Open: http://localhost:8080

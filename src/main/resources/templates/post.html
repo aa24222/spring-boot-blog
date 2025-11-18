@@ -26,6 +26,39 @@
         </div>
     </article>
     
+    <!-- Comments Section -->
+    <div class="box mt-5">
+        <h2 class="title is-4">
+            Comments 
+            <span class="tag is-info is-light" th:text="${comments.size()}">0</span>
+        </h2>
+        
+        <!-- Loop through comments -->
+        <div th:each="comment : ${comments}" class="media mb-4">
+            <div class="media-content">
+                <div class="content">
+                    <p>
+                        <strong th:text="${comment.name}">Commenter Name</strong>
+                        <small class="has-text-grey" th:if="${comment.email}">
+                            &nbsp;·&nbsp;<span th:text="${comment.email}">email@example.com</span>
+                        </small>
+                        <br>
+                        <small class="has-text-grey">
+                            <span th:text="${#temporals.format(comment.createdAt, 'MMM dd, yyyy')}">date</span>
+                        </small>
+                        <br>
+                        <span th:text="${comment.content}">Comment text goes here...</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- No comments message -->
+        <p th:if="${comments.isEmpty()}" class="has-text-grey-light">
+            No comments yet. Be the first to comment!
+        </p>
+    </div>
+    
     <a th:href="@{/}" class="button is-primary">← Back to all posts</a>
 </div>
 </body>

@@ -8,18 +8,18 @@
 Install JDK, Maven using [SDKMAN](https://sdkman.io/)
 
 ```shell
-$ curl -s "https://get.sdkman.io" | bash
-$ source "$HOME/.sdkman/bin/sdkman-init.sh"
-$ sdk install java 21.0.1-tem
-$ sdk install maven
+curl -s "https://get.sdkman.io" | bash
+source "$HOME/.sdkman/bin/sdkman-init.sh"
+sdk install java 21.0.1-tem
+sdk install maven
 ```
 
 **Verify the prerequisites**
 
 ```shell
-$ java -version
-$ docker info
-$ docker compose version
+java -version
+docker info
+docker compose version
 ```
 ## Database Configuration
 This project uses PostgreSQL running in a Docker container, with automatic schema management via Flyway migrations.
@@ -44,17 +44,18 @@ This project uses PostgreSQL running in a Docker container, with automatic schem
 **Run the Application**
 ```shell
 # Start database
-$ docker compose up -d
+docker compose up -d
 
 # Run your Spring Boot app
-$ ./mvnw spring-boot:run
+./mvnw spring-boot:run
 
 # Or in Windows
-$ mvnw.cmd spring-boot:run
+mvnw.cmd spring-boot:run
 
 # To dtop PostgreSQL when done
-$ docker compose down
+docker compose down
 ```
+Open: http://localhost:8080
 
 ## Tech Stack:
 * Java

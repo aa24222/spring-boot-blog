@@ -3,7 +3,6 @@
 ## Prerequisites
 * JDK 21
 * Docker and Docker Compose
-* Your favourite IDE (Recommended: [IntelliJ IDEA](https://www.jetbrains.com/idea/))
 * PostgreSQL
 
 Install JDK, Maven using [SDKMAN](https://sdkman.io/)
@@ -22,6 +21,25 @@ $ java -version
 $ docker info
 $ docker compose version
 ```
+## Database Configuration
+This project uses PostgreSQL running in a Docker container, with automatic schema management via Flyway migrations.
+
+** How it works ** 
+**`compose.yaml`** - Defines the PostgreSQL Docker container:
+- Starts PostgreSQL 16 in an isolated container
+- Exposes port 5432 for local connections
+- Configures database credentials and initial database name
+- Persists data in a Docker volume so it survives container restarts
+
+**`pom.xml`** - Defines the Java dependencies needed to connect and manage the database:
+- `spring-boot-starter-data-jpa` - Provides JPA/Hibernate for object-relational mapping
+- `postgresql` driver - Enables Spring Boot to communicate with PostgreSQL
+- `flyway-core` - Handles database migrations and schema versioning automatically
+
+**`application.properties`** - Configures the connection between Spring Boot and PostgreSQL:
+- Database URL, username, and password
+- Flyway settings for automatic migration execution
+
 **Run the Application**
 ```shell
 # Start database
@@ -32,6 +50,9 @@ $ ./mvnw spring-boot:run
 
 # Or in Windows
 $ mvnw.cmd spring-boot:run
+
+# To dtop PostgreSQL when done
+$ docker compose down
 ```
 
 ## Tech Stack:

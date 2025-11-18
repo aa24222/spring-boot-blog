@@ -1,4 +1,4 @@
-# Spring Boot From Zero To Hero
+# Spring Boot Blog Application
 
 ## Prerequisites
 * JDK 21
@@ -24,7 +24,7 @@ docker compose version
 ## Database Configuration
 This project uses PostgreSQL running in a Docker container, with automatic schema management via Flyway migrations.
 
-**How it works** 
+## How it Works
 
 **`compose.yaml`** - Defines the PostgreSQL Docker container:
 - Starts PostgreSQL 16 in an isolated container

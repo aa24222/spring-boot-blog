@@ -24,7 +24,8 @@ $ docker compose version
 ## Database Configuration
 This project uses PostgreSQL running in a Docker container, with automatic schema management via Flyway migrations.
 
-** How it works ** 
+**How it works** 
+
 **`compose.yaml`** - Defines the PostgreSQL Docker container:
 - Starts PostgreSQL 16 in an isolated container
 - Exposes port 5432 for local connections

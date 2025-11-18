@@ -27,6 +27,21 @@ public class PostService {
             .orElseThrow(() -> new RuntimeException("Post not found: " + slug));
     }
     
+    // New methods
+    
+    public Post getPostById(Long id) {
+        return postRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Post not found with id: " + id));
+    }
+    
+    public Post save(Post post) {
+        return postRepository.save(post);
+    }
+    
+    public void deleteById(Long id) {
+        postRepository.deleteById(id);
+    }
+    
     public List<Comment> getCommentsByPostId(Long postId) {
         return commentRepository.findByPostId(postId);
     }

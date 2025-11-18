@@ -13,11 +13,22 @@
             <div class="box">
                 <h1 class="title">Login</h1>
                 
-                <form method="post" action="/login">
+                <!-- Show error message -->
+                <div th:if="${param.error}" class="notification is-danger">
+                    <strong>Login failed!</strong> Invalid email or password.
+                </div>
+                
+                <!-- Show logout message -->
+                <div th:if="${param.logout}" class="notification is-success">
+                    You have been logged out successfully.
+                </div>
+                
+                <!-- Login -->
+                <form method="post" th:action="@{/login}">
                     <div class="field">
                         <label class="label">Email</label>
                         <div class="control">
-                            <input class="input" type="email" name="username" placeholder="admin@blog.com" required>
+                            <input class="input" type="email" name="username" placeholder="admin@blog.com" required autofocus>
                         </div>
                     </div>
                     

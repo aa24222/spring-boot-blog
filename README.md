@@ -57,7 +57,23 @@ docker compose down
 ```
 Open: http://localhost:8080
 
-## Tech Stack:
+
+## Features
+
+- Blog post management with slug-based URLs
+- Comments system for posts
+- User authentication and login page
+- Responsive modern UI with Bulma CSS framework
+- PostgreSQL database running in Docker
+- Automated database migrations with Flyway
+- Seeded test data for development
+- MVC architecture (Model-View-Controller)
+- Thymeleaf templating with reusable layouts
+- Spring Data JPA for database operations
+- RESTful URL structure
+- DevTools for quick reload during development
+
+## Tech Stack
 * Java
 * Spring Boot
 * Spring Data JPA

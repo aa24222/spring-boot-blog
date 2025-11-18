@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title th:text="${post.title}">Post Title</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <nav class="breadcrumb" aria-label="breadcrumbs">
+        <ul>
+            <li><a th:href="@{/}">Home</a></li>
+            <li class="is-active"><a href="#" th:text="${post.title}">Current Post</a></li>
+        </ul>
+    </nav>
+    
+    <article class="box">
+        <h1 class="title is-1" th:text="${post.title}">Post Title</h1>
+        <p class="subtitle is-6 has-text-grey">
+            Posted on <span th:text="${#temporals.format(post.createdAt, 'MMMM dd, yyyy')}">date</span>
+        </p>
+        
+        <div class="content">
+            <p th:text="${post.content}">Full post content goes here...</p>
+        </div>
+    </article>
+    
+    <a th:href="@{/}" class="button is-primary">← Back to all posts</a>
+</div>
+</body>
+</html>

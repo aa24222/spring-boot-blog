@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Home</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1 class="title is-1">Welcome to Leafy Blog</h1>
+    
+    <!-- Display all posts -->
+    <div th:each="post : ${posts}" class="box mb-5">
+        <h2 class="title is-3">
+            <a th:href="@{/posts/{slug}(slug=${post.slug})}" th:text="${post.title}">Post Title</a>
+        </h2>
+        <p class="subtitle is-6 has-text-grey">
+            Posted on <span th:text="${#temporals.format(post.createdAt, 'MMM dd, yyyy')}">date</span>
+        </p>
+        <div class="content">
+            <p th:text="${post.content}">Post content preview...</p>
+        </div>
+        <a th:href="@{/posts/{slug}(slug=${post.slug})}" class="button is-primary is-light">Read More →</a>
+    </div>
+    
+    <!-- If no posts exist -->
+    <div th:if="${posts == null || posts.isEmpty()}" class="notification is-info">
+        <p>No posts yet! Check back soon.</p>
+    </div>
+</div>
+</body>
+</html>
